@@ -1,0 +1,283 @@
+// 関数読み込み
+@use "../../base/function" as *;
+
+// 定数読み込み
+@use "../../base/const" as *; 
+/*====================================================================
+　対象地点一覧
+====================================================================*/
+/* エリアリスト利用時 */
+.spot-list {
+}
+.spot-list .arealist {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	z-index: 5;
+}
+.spot-list .arealist span{
+	border: var(--main-color) solid 0.1rem;
+	border-radius: 10vw;
+	padding: 0.2rem 2rem;
+	text-decoration: none;
+	color: var(--main-color);
+	font-weight: 500;
+}
+.spot-list .arealist span.active{
+	background-color: var(--main-color);
+	color: #fff;
+}
+.spot-list .area{
+	margin-top: 0.2rem;
+}
+.spot-list .areaname{
+	position: relative;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	background: var(--main-color);
+	border: none;
+	margin: 0;
+	padding: 1rem;
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.spot-list .areaname::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5c5";
+	font-size: 1.5em;
+	right: 1rem;
+}
+.spot-list .areaname.active::after{
+	transform: rotateZ(180deg);
+}
+.spot-list .area_list{
+	display: none;
+	background: #fff;
+	margin: 0;
+	padding: 1rem 0;
+	transform-origin: top;
+}
+.spot-list .areaname.active + .area_list,
+.spot-list .areaname_list.opne{
+	display: block;
+}
+.spot-list .accordion_title{
+	justify-content: flex-start;
+}
+.spot-list ul + .accordion_title{
+	margin-top: 0.2rem;
+}
+/* エリアリスト利用時ここまで */
+
+.spot-list {
+}
+.spot-list li {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.spot-list li + li {
+	border-top: 0.1rem solid #ccc;
+}
+.spot-list li a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 1rem 3rem;
+	width: 100%;
+	color: #333;
+	font-weight: 700;
+	font-size: 1.8rem;
+	text-decoration: none;
+}
+.spot-list li a::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5cc";
+	font-size: 2.5rem;
+	font-variation-settings: 'wght' 300;
+	right: 0.5rem;
+}
+.spot-list li a img{
+	position: absolute;
+	width: 2.5rem;
+	left: 0;
+}
+.spot-list li a .category{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--middle-gray);
+	border-radius: 10vw;
+	width: fit-content;
+	padding: 0.2rem 1.0rem;
+	margin-left: auto;
+	font-size: 1.2rem;
+	color: #fff;
+}
+.checked::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e834";
+	font-variation-settings: 'FILL' 1;
+	left: 0.5rem;
+	font-size: 1.4em;
+	font-weight: 400;
+	color: var(--main-color);
+}
+.nocheck::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e835";
+	font-variation-settings: 'FILL' 1;
+	left: 0.5rem;
+	font-size: 1.4em;
+	font-weight: 400;
+	color: var(--light-gray);
+}
+
+.search_List{
+	margin: 2rem auto 0;
+}
+.search_List li {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+.search_List li + li {
+	border-top: 0.1rem solid #ccc;
+}
+.search_List li a {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 1rem 3rem 1rem 0;
+	width: 100%;
+	color: #333;
+	font-weight: 700;
+	font-size: 1.8rem;
+	text-decoration: none;
+}
+.search_List li a::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5cc";
+	font-size: 2.5rem;
+	font-variation-settings: 'wght' 300;
+	right: 0.5rem;
+}
+.search_List li a span{
+	display: block;
+	background: var(--main-color);
+	border-radius: 10vw;
+	padding: 0.2rem 1rem;
+	margin-right: 1rem;
+	font-size: 1.0rem;
+	color: #fff;
+}
+
+.pager{
+	display: flex;
+	justify-content: center!important;
+	gap: 0 0.8rem!important;
+	margin: 2rem auto!important;
+}
+.pager li{
+	background: var(--light-gray);
+	border: none!important;
+	border-radius: 50%;
+	width: 4rem!important;
+	height: 4rem!important;
+}
+.pager li:first-of-type,
+.pager li:last-of-type{
+	background: none;
+	width: fit-content!important;
+}
+.pager li.disabled{
+	opacity: 0;
+}
+.pager li.selected{
+	background: var(--main-color);
+}
+.pager li a,
+.pager li div{
+	display: flex!important;
+	justify-content: center;
+	align-items: center;
+	background: none!important;
+	border: none!important;
+	padding: 0;
+	height: 100%;
+	width: 100%;
+	box-shadow: none!important;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 1.8rem;
+	color: #fff;
+	line-height: 1;
+}
+.pager li:first-of-type a,
+.pager li:last-of-type a,
+.pager li:first-of-type div,
+.pager li:last-of-type div{
+	font-size: 2.4rem;
+	color: var(--light-gray);
+}
+.pager li a::after{
+	content: none;
+}
+
+
+/* カバーフロー */
+.cover-flow .swiper-container{
+}
+.cover-flow li{
+	width: 20.0rem;
+	padding: 0;
+}
+.cover-flow li a{
+	height: 100%;
+	padding: 0;
+}
+.cover-flow li::before{
+	bottom: 0.5rem;
+	line-height: 1;
+	z-index: 2;
+}
+.cover-flow li a::after{
+	bottom: 0rem;
+	line-height: 1;
+}
+.cover-flow li figure{
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+	background: var(--white);
+	width: 20.0rem;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+}
+.cover-flow li figure img{
+	position: relative;
+	width: 20.0rem;
+}
+.cover-flow li figure figcaption{
+	position: relative;
+	padding: 0 2.5rem;
+}
+

@@ -1,0 +1,146 @@
+// 関数読み込み
+@use "../../base/function" as *;
+
+// 定数読み込み
+@use "../../base/const" as *; 
+/*====================================================================
+　本
+====================================================================*/
+
+body{
+    background: #eee;
+
+}
+
+.book{
+    margin-top: r(20);
+    position: relative;
+    perspective:1200px;
+    aspect-ratio: 750/1071;
+    width: r(300);
+    margin-inline:auto;
+    transform-style:preserve-3d;
+}
+.page{
+    position: absolute;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition:transform .8s cubic-bezier(.4,0,.2,1);
+    width: calc(100% - 1rem);
+    height: calc(100% - 2rem);
+    inset:1rem 0 1rem 0;
+
+    box-shadow:
+        0 r(3) r(6) rgba(0,0,0,.15),
+        0 r(8) r(20) rgba(0,0,0,.08);
+    &::after{
+        content:"";
+        position:absolute;
+        inset:0;
+
+        background:
+            linear-gradient(
+                to left,
+                rgba(0,0,0,.15),
+                transparent 40%
+            );
+
+        opacity:.6;
+        pointer-events:none;
+
+        transition:opacity .6s;
+    }
+    &.cover{
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        .front{
+            background: url("../img/book/bg_book.jpg") repeat left top / contain;
+            box-shadow:
+            inset 0 0 r(20) rgba(0,0,0,.05);
+            border-radius:r(4);
+        }
+        .back{
+            background: url("../img/book/bg_book.jpg") repeat left top / contain;
+            box-shadow:
+            inset 0 0 r(20) rgba(0,0,0,.05);
+            border-radius:r(4);
+        }
+        &.first{
+            .front{
+                background: 
+                url("../img/book/book_front.png") no-repeat center / calc(100% - 1rem),
+                url("../img/book/bg_book.jpg") repeat left top / contain;
+            }
+
+        }
+        &.is-open{
+            z-index: 10;
+        }
+        &.first.is-open{
+            z-index: -1;
+        }
+    }
+}
+
+.page.is-open{
+    transform:rotateY(-180deg);
+    &::after{
+        opacity: 0;
+    }
+}
+
+
+.face{
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+}
+.face img{
+    width: 100%;
+    height: 100%;
+}
+.front{
+    background:#fdfcf8;
+    padding:r(12);
+    // display:grid;
+    // grid-template-columns:repeat(2,1fr);
+    // gap:r(10);
+
+    border-radius:r(8);
+
+    box-shadow:
+        inset 0 0 0 r(2) #e4e0d6,
+        inset 0 0 r(20) rgba(0,0,0,.05);
+
+}
+.back{
+    transform:rotateY(180deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#f8f6ef;
+
+    border-radius:r(8);
+
+    box-shadow:
+        inset 0 0 0 r(2) #e4e0d6,
+        inset 0 0 r(20) rgba(0,0,0,.05);
+&::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,.15),
+            transparent 30%
+        );
+
+    opacity:.5;
+    pointer-events:none;
+}
+
+}

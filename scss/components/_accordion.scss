@@ -1,0 +1,50 @@
+// 関数読み込み
+@use "../base/function" as *;
+
+// 定数読み込み
+@use "../base/const" as *; 
+
+/*--アコーディオン--*/
+.accordion{
+	margin: 2rem auto;
+}
+.accordion_title{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--main-color);
+	border: none;
+	margin: 0;
+	padding: 1rem;
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.accordion_title::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5c5";
+	font-size: 1.5em;
+	right: 1rem;
+}
+.accordion_title.active::after{
+	transform: rotateZ(180deg);
+}
+.accordion_content + .accordion_title{
+	margin-top: 0.1rem;
+}
+.accordion_content{
+	display: none;
+	background: #fff;
+	margin: 0;
+	padding: 1rem 0;
+	transform-origin: top;
+}
+.accordion .accordion_title.active + .accordion_content{
+	display: block;
+}
+.accordion_content.opne{
+	display: block;
+}

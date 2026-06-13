@@ -1,0 +1,51 @@
+// 関数読み込み
+@use "../../base/function" as *;
+
+// 定数読み込み
+@use "../../base/const" as *; 
+/*--------------------スタンプ一覧--------------------*/
+.stamp-list {
+	padding: 0 2rem;
+	margin: 2rem auto;
+
+	ul{
+		display: grid;
+		grid-template-columns: repeat(3,1fr);
+		gap: 1rem;
+		// li{
+		// 	background: #000;
+		// 	color: #fff;
+		// 	aspect-ratio: 3/4;
+		// 	display: flex;
+		// 	align-items: center;
+		// 	justify-content: center;
+		// }
+
+	}
+
+}
+/* ポイント表示 */
+.point {
+	position: relative;
+	display: flex;
+	align-items: baseline;
+	justify-content: center;
+	gap: 1rem;
+	background: #fff;
+	font-weight: 700;
+	padding: 0.5rem 2rem;
+	margin: 2rem auto;
+}
+.point span:nth-of-type(1){
+	display: block;
+	height: 100%;
+	padding-bottom: 1rem;
+	margin-right: auto;
+}
+.point span:nth-of-type(2){
+	margin-left: auto;
+}
+.point strong {
+	font-size: 2.6rem;
+}
+

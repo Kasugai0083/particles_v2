@@ -1,0 +1,39 @@
+// 関数読み込み
+@use "../../base/function" as *;
+
+// 定数読み込み
+@use "../../base/const" as *; 
+/*====================================================================
+　規約・概要
+====================================================================*/
+.rule {
+}
+.rule dt{
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+.rule dt span{
+	color: var(--main-color);
+}
+.rule * + dt{
+	border-top: var(--main-color) dotted 0.1rem;
+	padding-top: 2.0rem;
+}
+.rule dd{
+	margin-bottom: 2.0rem;
+	padding: 2.0rem 0 0;
+	word-break: break-word;
+}
+.rule dd div{
+	background: var(--pale);
+	margin: 0.5rem 0;
+	padding: 1rem;
+	font-size: 1.3rem;
+}
+.rule li {
+	padding-left: 1em;
+	text-indent: -1em;
+}
+.rule li + li{
+	margin-top: 1rem;
+}
